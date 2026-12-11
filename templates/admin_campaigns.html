@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Campaign review — Hands Together</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body data-page="admin-campaigns">
+    <div id="site-header"></div>
+    <main class="admin-main section-wrap">
+      <section class="admin-hero">
+        <p class="eyebrow eyebrow-light">CAMPAIGN MODERATION</p>
+        <h1>Review campaigns.</h1>
+        <p>Check submissions before they are visible to the community.</p>
+      </section>
+      <section class="admin-queue">
+        <div class="admin-section-head"><p class="eyebrow">01 · MEDICAL</p><h2>Medical fundraising</h2></div>
+        {% for item in medical_campaigns %}
+          <article class="admin-item">
+            <div>
+              <h3>{{ item.patient_name }} · Goal ৳{{ item.required_amount }}</h3>
+              <p>{{ item.treatment_info }} · {{ item.hospital_info }}</p>
+              <p>{{ item.description }}</p>
+              <p class="admin-member">Submitted by {{ item.member_name }} · {{ item.created_at[:10] }}</p>
+              {% if item.medical_document %}<a href="{{ item.medical_document }}" download="medical-document-{{ item.id }}">Review medical document</a>{% endif %}
+              {% if item.supporting_image %}<p><img class="admin-report-photo" src="{{ item.supporting_image }}" alt="Campaign supporting image"></p>{% endif %}
+            </div>
+            <div class="admin-actions">
+              <button data-admin-action="medical-campaigns" data-id="{{ item.id }}" data-status="published" class="button button-small">Approve</button>
+              <button data-admin-action="medical-campaigns" data-id="{{ item.id }}" data-status="rejected" class="button button-outline button-small">Reject</button>
+            </div>
+          </article>
+        {% else %}
+          <div class="empty-state">No medical campaigns need review.</div>
+        {% endfor %}
+      </section>
+      <section class="admin-queue">
+        <div class="admin-section-head"><p class="eyebrow">02 · COMMUNITY</p><h2>Charity campaigns</h2></div>
+        {% for item in charity_campaigns %}
+          <article class="admin-item">
+            <div>
+              <h3>{{ item.title }} · Goal ৳{{ item.required_amount }}</h3>
+              <p>{{ item.category|replace('_', ' ')|title }} · Submitted by {{ item.member_name }} ({{ item.account_type }})</p>
+              <p>{{ item.description }}</p>
+              {% if item.image_data %}<img class="admin-report-photo" src="{{ item.image_data }}" alt="Campaign image">{% endif %}
+              <p class="admin-member">Submitted {{ item.created_at[:10] }}</p>
+            </div>
+            <div class="admin-actions">
+              <button data-admin-action="charity-campaigns" data-id="{{ item.id }}" data-status="published" class="button button-small">Approve</button>
+              <button data-admin-action="charity-campaigns" data-id="{{ item.id }}" data-status="rejected" class="button button-outline button-small">Reject</button>
+            </div>
+          </article>
+        {% else %}
+          <div class="empty-state">No charity campaigns need review.</div>
+        {% endfor %}
+      </section>
+    </main>
+    <div id="site-footer"></div>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

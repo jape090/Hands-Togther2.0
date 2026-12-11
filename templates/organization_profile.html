@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ organization.full_name }} — Hands Together</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body data-page="organization-profile">
+    <div id="site-header"></div>
+    <main class="profile-main section-wrap">
+      <section class="profile-hero">
+        <div>
+          <p class="eyebrow eyebrow-light">COMMUNITY ORGANIZATION</p>
+          <h1>{{ organization.full_name }}</h1>
+          <p>{{ organization.profile_description or 'This organization is part of the Hands Together community.' }}</p>
+        </div>
+        <a class="button button-white" href="{{ url_for('web.charity_campaigns_page') }}">Browse campaigns <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="account-section">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">APPROVED CAMPAIGNS</p><h2>Community causes</h2></div>
+        </div>
+        {% if campaigns %}
+          <div class="account-record-list">
+            {% for campaign in campaigns %}
+              <article class="account-record">
+                <div>
+                  <span class="account-status status-published">Approved</span>
+                  <h3>{{ campaign.title }}</h3>
+                  <p>{{ campaign.category|replace('_', ' ')|title }} · Goal ৳{{ campaign.required_amount }} · Simulated support ৳{{ campaign.raised_amount }}</p>
+                </div>
+                <time datetime="{{ campaign.created_at }}">{{ campaign.created_at[:10] }}</time>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="empty-state">This organization has no approved campaigns yet.</div>
+        {% endif %}
+      </section>
+      <section class="account-section">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">VOLUNTEER ACTIVITIES</p><h2>Get involved</h2></div>
+        </div>
+        {% if activities %}
+          <div class="account-record-list">
+            {% for activity in activities %}
+              <article class="account-record">
+                <div><h3>{{ activity.title }}</h3><p>{{ activity.category }} · {{ activity.location }} · {{ activity.activity_date }}</p><p>{{ activity.description }}</p></div>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="empty-state">This organization has no published volunteer activities yet.</div>
+        {% endif %}
+      </section>
+    </main>
+    <div id="site-footer"></div>
+  </body>
+</html>

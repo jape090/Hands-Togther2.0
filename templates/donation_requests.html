@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Community requests — Hands Together</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body data-page="requests">
+    <div id="site-header"></div>
+    <main>
+      <section class="request-hero section-wrap">
+        <div>
+          <p class="eyebrow eyebrow-light">COMMUNITY REQUESTS</p>
+          <h1>Give what someone needs.</h1>
+          <p>Request a wheelchair, clothes, books, food, school supplies, medical equipment, or other support. Browse reviewed requests and offer money or materials to help.</p>
+          <div class="hero-actions">
+            <a class="button button-white" href="#request-grid">View requests</a>
+            <button class="button button-outline-light" data-open-request>Request support</button>
+          </div>
+        </div>
+        <div class="request-hero-art" aria-hidden="true">♡</div>
+      </section>
+      <section class="section-wrap request-list-section" id="request-grid">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">WAYS TO HELP</p><h2>Help requests</h2></div>
+          <p>Filter by help category or location, then offer money or materials. You can also message a requester privately.</p>
+        </div>
+        <p class="privacy-note">Listings marked SAMPLE are examples, not real requests, and cannot receive offers. Published member requests accept offers.</p>
+        <div class="request-filters">
+          <label>Help category
+            <select id="request-category-filter">
+              <option value="">All categories</option>
+              <option value="wheelchairs">Wheelchairs</option>
+              <option value="clothing">Clothes</option>
+              <option value="books">Books</option>
+              <option value="food">Food</option>
+              <option value="educational_materials">Educational materials</option>
+              <option value="medical_equipment">Medical equipment</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>Type
+            <select id="request-type-filter">
+              <option value="">All requests</option>
+              <option value="money">Money</option>
+              <option value="materials">Materials</option>
+              <option value="both">Money and materials</option>
+            </select>
+          </label>
+          <label>Location
+            <input id="request-location-filter" type="search" placeholder="Search a neighbourhood or city">
+          </label>
+          <button id="clear-request-filters" class="filter-clear" type="button">Clear filters</button>
+        </div>
+        <div id="donation-request-grid" class="request-grid" aria-live="polite"></div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+    <dialog id="request-dialog" class="modal">
+      <form id="donation-request-form" method="dialog">
+        <div class="modal-head">
+          <div><p class="eyebrow">REQUEST SUPPORT</p><h2>What do you need?</h2></div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+        </div>
+        <div class="form-stack">
+          <label>Request title<input name="title" maxlength="200" placeholder="e.g. Wheelchair for a family member" required></label>
+          <label>Location<input name="location" placeholder="e.g. Mirpur, Dhaka" maxlength="160" required></label>
+          <label>Help category<select name="category" required><option value="">Choose a category</option><option value="wheelchairs">Wheelchairs</option><option value="clothing">Clothes</option><option value="books">Books</option><option value="food">Food</option><option value="educational_materials">Educational materials</option><option value="medical_equipment">Medical equipment</option><option value="other">Other / general support</option></select></label>
+          <label>Request type<select name="requestType" id="request-type" required><option value="">Choose one</option><option value="money">Money support</option><option value="materials">Materials only</option><option value="both">Money and materials</option></select></label>
+          <label id="target-amount-field">Target amount (BDT)<input name="targetAmount" type="number" min="1" max="100000000" step="1" placeholder="e.g. 5000"></label>
+          <label id="materials-needed-field">Items or materials needed<textarea name="materialsNeeded" rows="3" maxlength="1000" placeholder="e.g. one wheelchair, winter clothes, or 10 school books"></textarea></label>
+          <label>Request details<textarea name="description" rows="4" maxlength="2000" placeholder="Explain what is needed and any useful details." required></textarea></label>
+          <label>Image (optional)<input id="request-image" type="file" accept="image/*"></label>
+          <p class="privacy-note">A Community Member account is required. Your public post shows your name, not your contact information. An administrator reviews requests before publishing.</p>
+          <button class="button button-green button-full">Send for review</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="support-dialog" class="modal">
+      <form id="support-form" method="dialog">
+        <div class="modal-head">
+          <div><p class="eyebrow">OFFER SUPPORT</p><h2 id="support-title">Support request</h2></div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+        </div>
+        <input id="support-request-id" type="hidden">
+        <div class="form-stack">
+          <label>How would you like to help?<select id="support-type" name="donationType"><option value="money">Money</option><option value="materials">Materials</option></select></label>
+          <label id="support-amount-field">Amount (BDT)<input name="amount" type="number" min="1" max="100000000" step="1"></label>
+          <label id="support-material-field" class="hidden">Materials you can offer<textarea name="materialDescription" rows="3" maxlength="1000" placeholder="Describe the items and condition"></textarea></label>
+          <label>Preferred contact/payment method<select name="method" required><option value="">Choose one</option><option>bKash</option><option>Nagad</option><option>Bank transfer</option><option>Contact requester through admin</option></select></label>
+          <label>Image (optional)<input id="support-image" type="file" accept="image/*"></label>
+          <label>Note (optional)<textarea name="note" rows="2" maxlength="1000"></textarea></label>
+          <p class="privacy-note">A Community Member account is required. This records an offer only; no payment is processed and no payment credentials are collected.</p>
+          <button class="button button-green button-full">Submit support offer</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="flag-dialog" class="modal">
+      <form id="flag-form" method="dialog">
+        <div class="modal-head">
+          <div><p class="eyebrow">COMMUNITY SAFETY</p><h2>Report this post</h2></div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+        </div>
+        <input name="targetType" id="flag-target-type" type="hidden">
+        <input name="targetId" id="flag-target-id" type="hidden">
+        <p id="flag-target-title" class="muted"></p>
+        <div class="form-stack">
+          <label>Reason<select name="reason" required><option value="">Choose a reason</option><option value="misleading">Misleading or inaccurate</option><option value="inappropriate">Inappropriate content</option><option value="safety">Safety concern</option><option value="other">Other</option></select></label>
+          <label>Additional details (optional)<textarea name="details" rows="3" maxlength="1000"></textarea></label>
+          <p class="privacy-note">Your report is shared with the moderation team, not displayed publicly.</p>
+          <button class="button button-green button-full">Send report</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Charity campaigns — Hands Together</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='charity_campaigns.js') }}" defer></script>
+  </head>
+  <body data-page="charity-campaigns">
+    <div id="site-header"></div>
+    <main>
+      <section class="request-hero section-wrap medical-hero">
+        <div>
+          <p class="eyebrow eyebrow-light">COMMUNITY CHARITY</p>
+          <h1>Good causes, supported together.</h1>
+          <p>Share a community campaign for administrator review, then invite people to offer simulated support. No payment is processed.</p>
+          <div class="hero-actions">
+            <a class="button button-white" href="#charity-campaign-grid">Browse campaigns</a>
+            <a class="button button-outline-light" href="#charity-campaign-section">Start a campaign</a>
+          </div>
+        </div>
+        <div class="request-hero-art" aria-hidden="true">♡</div>
+      </section>
+
+      <section class="donation-layout section-wrap medical-create-section" id="charity-campaign-section">
+        <aside class="donation-info">
+          <p class="eyebrow">HOW IT WORKS</p>
+          <h2>Support a local cause.</h2>
+          <p>Community Members and Organizations can submit campaigns for food distribution, education, disaster relief, community development, environmental activities, or other community needs.</p>
+          <div class="donation-points">
+            <div><b>1</b><span>Submit a clear campaign goal and description.</span></div>
+            <div><b>2</b><span>An administrator reviews it before publication.</span></div>
+            <div><b>3</b><span>Support totals are simulated, not payments.</span></div>
+          </div>
+        </aside>
+        <section class="form-page-card donation-card">
+          <p class="eyebrow">CAMPAIGN SUBMISSION</p>
+          <h2>Tell us about your cause</h2>
+          <p class="member-required">Sign in with a Community Member or Organization account. Campaigns stay private until approved.</p>
+          <form id="charity-campaign-form" class="form-stack">
+            <label>Campaign title<input name="title" maxlength="120" required></label>
+            <label>Category
+              <select name="category" required>
+                <option value="">Choose a category</option>
+                <option value="food_distribution">Food distribution</option>
+                <option value="education_support">Education support</option>
+                <option value="disaster_relief">Disaster relief</option>
+                <option value="community_development">Community development</option>
+                <option value="environmental_activities">Environmental activities</option>
+                <option value="support_people_in_need">Support for people in need</option>
+              </select>
+            </label>
+            <label>Goal (BDT)<input name="requiredAmount" type="number" min="1" max="100000000" step="1" required></label>
+            <label>Campaign description<textarea name="description" rows="4" maxlength="2000" required></textarea></label>
+            <label>Campaign image (optional; JPEG, PNG, or WebP; up to 3 MB)<input id="charity-campaign-image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <p class="privacy-note">This prototype records simulated support only. No money is collected or transferred, and totals do not represent verified funds.</p>
+            <button class="button button-green button-full">Send campaign for review</button>
+          </form>
+        </section>
+      </section>
+
+      <section class="section-wrap request-list-section" id="charity-campaign-grid">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">REVIEWED CAMPAIGNS</p><h2>Community causes</h2></div>
+          <p>Campaigns appear here after an administrator approves them.</p>
+        </div>
+        <p class="privacy-note">Support amounts are simulated and are not payments or funds received.</p>
+        <div id="charity-campaign-list" class="request-grid" aria-live="polite"></div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+
+    <dialog id="charity-contribution-dialog" class="modal">
+      <form id="charity-contribution-form" method="dialog">
+        <div class="modal-head">
+          <div><p class="eyebrow">SIMULATED SUPPORT</p><h2 id="charity-contribution-title">Support a campaign</h2></div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+        </div>
+        <input id="charity-contribution-campaign-id" type="hidden">
+        <div class="form-stack">
+          <label>Simulated amount (BDT)<input name="amount" type="number" min="1" max="100000000" step="1" required></label>
+          <p class="privacy-note">This updates a demonstration progress counter only. No money is collected or transferred.</p>
+          <button class="button button-green button-full">Record simulated support</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

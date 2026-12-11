@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Donate items — Hands Together</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body data-page="item-donations">
+    <div id="site-header"></div>
+    <main>
+      <section class="request-hero section-wrap">
+        <div>
+          <p class="eyebrow eyebrow-light">DONATE ITEMS</p>
+          <h1>Give useful things a second life.</h1>
+          <p>Offer clothes, books, furniture, devices, food, mobility aids, and other useful items to your community.</p>
+          <div class="hero-actions">
+            <a class="button button-white" href="#item-list">Browse available items</a>
+            <a class="button button-outline-light" href="#offer-item">Offer an item</a>
+          </div>
+        </div>
+        <div class="request-hero-art" aria-hidden="true">♧</div>
+      </section>
+      <section class="section-wrap request-list-section" id="item-list">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">AVAILABLE TO SHARE</p><h2>Items from the community</h2></div>
+          <p>Listings are reviewed before publication. Contact a donor privately to ask about an item and arrange a safe handoff.</p>
+        </div>
+        <p class="privacy-note">Listings marked SAMPLE are examples only, not current offers. Contact donors only on published member listings.</p>
+        <div class="request-filters">
+          <label>Category
+            <select id="item-category-filter">
+              <option value="">All items</option>
+              <option value="clothing">Clothing</option>
+              <option value="books">Books</option>
+              <option value="furniture">Furniture</option>
+              <option value="mobile_phones">Mobile phones</option>
+              <option value="computers">Computers</option>
+              <option value="food">Food</option>
+              <option value="wheelchairs">Wheelchairs</option>
+              <option value="medical_equipment">Medical equipment</option>
+              <option value="educational_materials">Educational materials</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>Search
+            <input id="item-search" type="search" placeholder="Search items or location">
+          </label>
+          <button id="clear-item-filters" class="filter-clear" type="button">Clear filters</button>
+        </div>
+        <div class="result-line"><p><span id="item-donation-count">0</span> listings</p></div>
+        <div id="item-donation-grid" class="request-grid" aria-live="polite"></div>
+      </section>
+      <section class="section-wrap account-section" id="offer-item">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">PASS IT ON</p><h2>Offer an item</h2></div>
+          <p>Sign in with a Community Member account. An administrator reviews each listing before it becomes public.</p>
+        </div>
+        <form id="item-donation-form" class="panel form-stack">
+          <div class="form-row">
+            <label>Item name<input name="title" maxlength="120" placeholder="e.g. Children's story books" required></label>
+            <label>Category
+              <select name="category" required>
+                <option value="">Choose a category</option>
+                <option value="clothing">Clothing</option>
+                <option value="books">Books</option>
+                <option value="furniture">Furniture</option>
+                <option value="mobile_phones">Mobile phones</option>
+                <option value="computers">Computers</option>
+                <option value="food">Food</option>
+                <option value="wheelchairs">Wheelchairs</option>
+                <option value="medical_equipment">Medical equipment</option>
+                <option value="educational_materials">Educational materials</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Condition or expiry details<input name="condition" maxlength="60" placeholder="e.g. Good condition; sealed, expires 2027-03" required></label>
+            <label>Quantity<input name="quantity" type="number" min="1" max="500" value="1" required></label>
+          </div>
+          <label>Pickup location<input name="location" maxlength="160" placeholder="e.g. Mirpur, Dhaka" required></label>
+          <label>Item details<textarea name="description" rows="4" maxlength="2000" placeholder="Describe the item and any pickup or safety details." required></textarea></label>
+          <label>Photo (optional)<input id="item-donation-image" type="file" accept="image/*"></label>
+          <p class="privacy-note">Your contact information stays private. Interested members can message you through the site. For food or medical items, include relevant safety and expiry details.</p>
+          <button class="button button-green button-full" type="submit">Submit item for review</button>
+        </form>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+    <dialog id="flag-dialog" class="modal">
+      <form id="flag-form" method="dialog">
+        <div class="modal-head">
+          <div><p class="eyebrow">COMMUNITY SAFETY</p><h2>Report this item</h2></div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+        </div>
+        <input name="targetType" id="flag-target-type" type="hidden">
+        <input name="targetId" id="flag-target-id" type="hidden">
+        <p id="flag-target-title" class="muted"></p>
+        <div class="form-stack">
+          <label>Reason<select name="reason" required><option value="">Choose a reason</option><option value="misleading">Misleading or inaccurate</option><option value="inappropriate">Inappropriate content</option><option value="safety">Safety concern</option><option value="other">Other</option></select></label>
+          <label>Additional details (optional)<textarea name="details" rows="3" maxlength="1000"></textarea></label>
+          <p class="privacy-note">Your report is shared with the moderation team, not displayed publicly.</p>
+          <button class="button button-green button-full">Send report</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Medical fundraising — Hands Together</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body data-page="medical-fundraising">
+    <div id="site-header"></div>
+    <main>
+      <section class="request-hero section-wrap medical-hero">
+        <div>
+          <p class="eyebrow eyebrow-light">MEDICAL FUNDRAISING</p>
+          <h1>Help with care, together.</h1>
+          <p>Share a medical campaign for administrator review, then invite the community to offer simulated support. This prototype does not collect or transfer money.</p>
+          <div class="hero-actions">
+            <a class="button button-white" href="#medical-campaign-grid">Browse campaigns</a>
+            <a class="button button-outline-light" href="#campaign-form">Create a campaign</a>
+          </div>
+        </div>
+        <div class="request-hero-art" aria-hidden="true">♡</div>
+      </section>
+
+      <section class="donation-layout section-wrap medical-create-section" id="campaign-form">
+        <aside class="donation-info">
+          <p class="eyebrow">PRIVACY &amp; REVIEW</p>
+          <h2>Share only with consent.</h2>
+          <p>Administrators can review the full submission and uploaded files while it is pending. If approved, the campaign details, medical documents, and supporting image become public. Only the patient's first name is shown publicly.</p>
+          <div class="donation-points">
+            <div><b>1</b><span>Submit a campaign with the patient's or guardian's consent.</span></div>
+            <div><b>2</b><span>An administrator reviews it before it can be seen publicly.</span></div>
+            <div><b>3</b><span>Community support totals are simulated, not payments.</span></div>
+          </div>
+        </aside>
+        <section class="form-page-card donation-card">
+          <p class="eyebrow">CAMPAIGN SUBMISSION</p>
+          <h2>Tell us about the need</h2>
+          <p class="member-required">A signed-in Community Member account is required. Campaigns stay private until approved.</p>
+          <form id="medical-campaign-form" class="form-stack">
+            <label>Patient's full name (private to administrators)<input name="patientName" maxlength="120" required></label>
+            <label>Treatment information<input name="treatmentInfo" maxlength="240" placeholder="e.g. Treatment needed" required></label>
+            <label>Hospital information<input name="hospitalInfo" maxlength="240" placeholder="Hospital or treatment location" required></label>
+            <label>Required amount (BDT)<input name="requiredAmount" type="number" min="1" max="100000000" step="1" required></label>
+            <label>Campaign description<textarea name="description" rows="4" maxlength="2000" placeholder="Explain the need and how support will help." required></textarea></label>
+            <label>Medical document (optional; PDF, JPEG, PNG, or WebP; up to 3 MB)<input id="medical-document" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"></label>
+            <label>Supporting image (optional; JPEG, PNG, or WebP; up to 3 MB)<input id="medical-image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <label class="form-check medical-consent"><input name="publicConsent" type="checkbox" required><span>I confirm the patient or guardian consents to sharing this information, medical document, and supporting image publicly if the campaign is approved. Only the patient's first name will be displayed.</span></label>
+            <p class="privacy-note">Simulated contributions are for demonstration only. No payment is processed, no payment credentials are requested, and the displayed progress does not represent money received.</p>
+            <button class="button button-green button-full">Send campaign for review</button>
+          </form>
+        </section>
+      </section>
+
+      <section class="section-wrap request-list-section" id="medical-campaign-grid">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">REVIEWED CAMPAIGNS</p><h2>Medical campaigns</h2></div>
+          <p>Browse campaigns approved by an administrator. The patient's full name is never shown here.</p>
+        </div>
+        <p class="privacy-note">Support amounts are simulated and are not payments or funds received.</p>
+        <div id="medical-campaign-list" class="request-grid" aria-live="polite"></div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+
+    <dialog id="medical-contribution-dialog" class="modal">
+      <form id="medical-contribution-form" method="dialog">
+        <div class="modal-head">
+          <div><p class="eyebrow">SIMULATED SUPPORT</p><h2 id="medical-contribution-title">Support a campaign</h2></div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+        </div>
+        <input id="medical-contribution-campaign-id" type="hidden">
+        <div class="form-stack">
+          <label>Simulated amount (BDT)<input name="amount" type="number" min="1" max="100000000" step="1" required></label>
+          <p class="privacy-note">This only updates a demonstration progress counter. No money is collected or transferred.</p>
+          <button class="button button-green button-full">Record simulated support</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Private messages — Hands Together</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body data-page="messages">
+    <div id="site-header"></div>
+    <main class="section-wrap messages-page">
+      <div class="section-heading compact-heading">
+        <div><p class="eyebrow">PRIVATE CONVERSATIONS</p><h1>Your messages</h1></div>
+        <p>Only you and the other participant can see these messages. Keep personal or financial details private.</p>
+      </div>
+      {% if messages %}
+        <div class="message-list">
+          {% for item in messages %}
+            <article class="message-card">
+              <div class="message-card-head">
+                <div>
+                  <p class="eyebrow">{{ item.target_type|replace('-', ' ')|title }} · {{ item.target_title }}</p>
+                  <h2>{% if item.sender_id == user_id %}You sent a message to {{ item.recipient_name }}{% else %}Message from {{ item.sender_name }}{% endif %}</h2>
+                </div>
+                <time datetime="{{ item.created_at }}">{{ item.created_at }}</time>
+              </div>
+              <p class="message-body">{{ item.body }}</p>
+              {% if item.sender_id == user_id %}
+                <p class="privacy-note">Sent to {{ item.recipient_name }}</p>
+              {% endif %}
+              <form class="message-reply-form" data-reply-form>
+                <input type="hidden" name="replyTo" value="{{ item.id }}">
+                <label>Reply<textarea name="body" rows="2" maxlength="2000" required placeholder="Write a private reply…"></textarea></label>
+                <button class="button button-green button-small" type="submit">Send reply</button>
+              </form>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state message-empty">
+          <h2>No messages yet</h2>
+          <p>When you contact a post owner, receive a support offer, or join an owned activity, the conversation will appear here.</p>
+          <a class="button button-green" href="/found">Browse community posts</a>
+        </div>
+      {% endif %}
+    </main>
+    <div id="site-footer"></div>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

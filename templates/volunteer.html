@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#176b54" /><title>Volunteer — Hands Together</title><link rel="stylesheet" href="styles.css" /><script src="app.js" defer></script></head>
+<body data-page="volunteer">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero volunteer-hero">
+      <div class="page-hero-inner">
+        <p class="eyebrow eyebrow-light">GIVE YOUR TIME, GROW YOUR COMMUNITY</p>
+        <h1>Find a way to help today.</h1>
+        <p>Explore trusted activities across Dhaka, find one that fits your schedule, and save your registration to your volunteer profile.</p>
+        <div class="hero-actions">
+          <a class="button button-white" href="#opportunities">Find activities <span aria-hidden="true">↓</span></a>
+          <a class="button button-outline-light" href="signup">Become a volunteer</a>
+          <a class="button button-outline-light" href="#add-activity">Add a volunteer activity <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="volunteer-art" aria-hidden="true">
+        <div class="volunteer-sun"></div><div class="volunteer-person"><i></i><b></b></div>
+        <span class="volunteer-spark">✳</span><span class="volunteer-heart">♡</span>
+      </div>
+    </section>
+    <section class="volunteer-steps section-wrap" aria-label="How volunteering works">
+      <article><span>1</span><div><h2>Find</h2><p>Search by activity, area, or a word that matters to you.</p></div></article>
+      <article><span>2</span><div><h2>Join</h2><p>Sign in with a Volunteer account and register in a few steps.</p></div></article>
+      <article><span>3</span><div><h2>Show up</h2><p>Keep your activity registrations together in your profile.</p></div></article>
+    </section>
+    <section class="section-wrap opportunities-section" id="opportunities">
+      <div class="section-heading compact-heading">
+        <div><p class="eyebrow">ACTIVITY FINDER</p><h2>Find your kind of <em>volunteering.</em></h2></div>
+        <p>Choose a cause, location, or date preference to find a meaningful way to contribute.</p>
+      </div>
+      <div class="opportunity-filters">
+        <label>Cause<select id="volunteer-category">
+          <option value="">All activities</option><option>Food &amp; Relief</option><option>Blood Donation</option><option>Environment</option><option>Education</option><option>Community Cleaning</option><option>Disaster relief</option><option>Elderly Support</option><option>Other</option>
+        </select></label>
+        <label>Area<select id="volunteer-area">
+          <option value="">All areas</option><option>Dhaka</option><option>Gazipur</option><option>Keraniganj</option>
+        </select></label>
+        <label>Search<input id="volunteer-search" type="search" placeholder="Try “food”, “children”, or “Mirpur”" /></label>
+        <label>Sort by<select id="volunteer-sort"><option value="soonest">Soonest date</option><option value="places">Most places</option><option value="name">Activity name</option></select></label>
+        <button id="clear-volunteer-filters" class="filter-clear" type="button">Clear filters</button>
+      </div>
+      <div class="result-line">
+        <p><span id="volunteer-count">7</span> activities available</p>
+        <p class="sort-note">Register with a Volunteer account</p>
+      </div>
+      <p class="privacy-note">Sign in to contact organizers for account-linked activities. Older or demo activities without an account owner cannot receive private messages.</p>
+      <div id="volunteer-grid" class="opportunity-grid"></div>
+    </section>
+    <section class="join-banner section-wrap volunteer-banner">
+      <div><p class="eyebrow eyebrow-light">READY TO HELP?</p><h2>Make time for your community.</h2><p>Create a Volunteer account to save registrations and keep track of the activities you join.</p></div>
+      <a class="button button-white" href="signup">Become a volunteer <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="section-wrap add-activity-section" id="add-activity">
+      <div class="section-heading compact-heading">
+        <div><p class="eyebrow">SHARE AN OPPORTUNITY</p><h2>Add a volunteer activity</h2></div>
+        <p>Suggest a community activity. An admin will review it before it appears in the activity list.</p>
+      </div>
+      <form id="add-activity-form" class="panel form-stack">
+        <div class="form-row">
+          <label>Activity name<input name="title" placeholder="e.g. Community garden clean-up" required /></label>
+          <label>Organization<input name="org" placeholder="Organizer or group name" required /></label>
+        </div>
+        <div class="form-row">
+          <label>Cause<select name="category" required>
+            <option value="">Choose a cause</option><option>Food &amp; Relief</option><option>Blood Donation</option><option>Environment</option><option>Education</option><option>Community Cleaning</option><option>Disaster relief</option><option>Elderly Support</option><option>Other</option>
+          </select></label>
+          <label>Location<input name="location" placeholder="e.g. Mirpur, Dhaka" required /></label>
+        </div>
+        <div class="form-row activity-schedule-row">
+          <label>Date<input name="date" type="date" required /></label>
+          <label>Time<input name="time" placeholder="e.g. 9:00 AM – 12:00 PM" required /></label>
+          <label>Available places<input name="slots" type="number" min="1" max="500" value="1" required /></label>
+        </div>
+        <label>Activity details<textarea name="text" rows="4" placeholder="Describe what volunteers will do." required></textarea></label>
+        <p class="privacy-note">Submissions are saved for admin review. Sign in before submitting to link the activity to your account so volunteers can contact you privately.</p>
+        <button class="button button-green button-full" type="submit">Submit activity <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <dialog id="join-dialog" class="modal">
+    <form id="join-form" method="dialog">
+      <div class="modal-head">
+        <div><p class="eyebrow">VOLUNTEER REGISTRATION</p><h2 id="join-title">Join this opportunity</h2></div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <p id="join-summary" class="muted"></p>
+      <div class="form-stack">
+        <label>Your name<input name="name" autocomplete="name" placeholder="Full name" required /></label>
+        <label>Email or phone<input name="contact" placeholder="How can the organizer reach you?" required /></label>
+        <label>Note to the organizer (optional)<textarea name="note" rows="3" placeholder="Share a relevant skill or question."></textarea></label>
+        <input id="join-activity-id" type="hidden">
+        <p class="privacy-note">Your registration is saved to your Volunteer profile. If this activity has an account owner, your contact details and note will be sent privately to that organizer.</p>
+        <button class="button button-green button-full" type="submit">Save registration <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="flag-dialog" class="modal">
+    <form id="flag-form" method="dialog">
+      <div class="modal-head">
+        <div><p class="eyebrow">COMMUNITY SAFETY</p><h2>Report this activity</h2></div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <input name="targetType" id="flag-target-type" type="hidden">
+      <input name="targetId" id="flag-target-id" type="hidden">
+      <p id="flag-target-title" class="muted"></p>
+      <div class="form-stack">
+        <label>Reason<select name="reason" required><option value="">Choose a reason</option><option value="misleading">Misleading or inaccurate</option><option value="inappropriate">Inappropriate content</option><option value="safety">Safety concern</option><option value="other">Other</option></select></label>
+        <label>Additional details (optional)<textarea name="details" rows="3" maxlength="1000"></textarea></label>
+        <p class="privacy-note">Your report is shared with the moderation team, not displayed publicly.</p>
+        <button class="button button-green button-full">Send report</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
